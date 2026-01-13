@@ -1,0 +1,91 @@
+<svg viewBox="0 0 600 350" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    .title { font: bold 16px sans-serif; }
+    .label { font: 12px sans-serif; }
+    .tick { font: 10px sans-serif; fill: #666; }
+    .grid { stroke: #e0e0e0; stroke-width: 1; }
+    .axis { stroke: #333; stroke-width: 1.5; }
+    .line-jepa { stroke: #16a34a; stroke-width: 3; fill: none; }
+    .line-std { stroke: #dc2626; stroke-width: 3; fill: none; }
+    .line-base { stroke: #9ca3af; stroke-width: 2; stroke-dasharray: 8,4; }
+    .legend { font: 11px sans-serif; }
+    .annotation { font: 10px sans-serif; fill: #666; }
+  </style>
+
+  <!-- Title -->
+  <text x="300" y="25" text-anchor="middle" class="title">Fine-tuning Comparison: JEPA vs Standard</text>
+
+  <!-- Grid lines -->
+  <g class="grid">
+    <line x1="80" y1="260" x2="560" y2="260"/>
+    <line x1="80" y1="200" x2="560" y2="200"/>
+    <line x1="80" y1="140" x2="560" y2="140"/>
+    <line x1="80" y1="80" x2="560" y2="80"/>
+  </g>
+
+  <!-- Axes -->
+  <line x1="80" y1="50" x2="80" y2="280" class="axis"/>
+  <line x1="80" y1="280" x2="560" y2="280" class="axis"/>
+
+  <!-- Y-axis labels (Val Loss: 3.1 to 3.6) -->
+  <text x="70" y="265" text-anchor="end" class="tick">3.1</text>
+  <text x="70" y="205" text-anchor="end" class="tick">3.3</text>
+  <text x="70" y="145" text-anchor="end" class="tick">3.4</text>
+  <text x="70" y="85" text-anchor="end" class="tick">3.6</text>
+
+  <!-- X-axis labels -->
+  <text x="80" y="300" text-anchor="middle" class="tick">Base</text>
+  <text x="200" y="300" text-anchor="middle" class="tick">Epoch 1</text>
+  <text x="320" y="300" text-anchor="middle" class="tick">Epoch 2</text>
+  <text x="440" y="300" text-anchor="middle" class="tick">Epoch 3</text>
+  <text x="560" y="300" text-anchor="middle" class="tick">Epoch 4</text>
+
+  <!-- Axis titles -->
+  <text x="320" y="330" text-anchor="middle" class="label">Training Progress</text>
+  <text x="25" y="165" text-anchor="middle" class="label" transform="rotate(-90, 25, 165)">Validation Loss</text>
+
+  <!-- Base model line (horizontal reference) -->
+  <!-- 3.196 → y = 280 - (3.196-3.1)*300 = 280 - 28.8 = 251 -->
+  <line x1="80" y1="251" x2="560" y2="251" class="line-base"/>
+
+  <!-- JEPA fine-tune: 3.196 → 3.223 → 3.208 → 3.199 → 3.192 -->
+  <!-- y = 280 - (loss - 3.1) * 300 -->
+  <!-- 3.196 → 251, 3.223 → 243, 3.208 → 248, 3.199 → 250, 3.192 → 252 -->
+  <path class="line-jepa" d="M 80,251 L 200,243 L 320,248 L 440,250 L 560,252"/>
+  <circle cx="80" cy="251" r="5" fill="#16a34a"/>
+  <circle cx="200" cy="243" r="5" fill="#16a34a"/>
+  <circle cx="320" cy="248" r="5" fill="#16a34a"/>
+  <circle cx="440" cy="250" r="5" fill="#16a34a"/>
+  <circle cx="560" cy="252" r="5" fill="#16a34a"/>
+
+  <!-- Standard fine-tune: 3.196 → 3.598 → 3.557 → 3.525 → 3.497 -->
+  <!-- 3.598 → 131, 3.557 → 143, 3.525 → 153, 3.497 → 161 -->
+  <path class="line-std" d="M 80,251 L 200,131 L 320,143 L 440,153 L 560,161"/>
+  <circle cx="80" cy="251" r="5" fill="#dc2626"/>
+  <circle cx="200" cy="131" r="5" fill="#dc2626"/>
+  <circle cx="320" cy="143" r="5" fill="#dc2626"/>
+  <circle cx="440" cy="153" r="5" fill="#dc2626"/>
+  <circle cx="560" cy="161" r="5" fill="#dc2626"/>
+
+  <!-- Annotations -->
+  <text x="570" y="256" class="annotation" fill="#16a34a">3.192 ✓</text>
+  <text x="570" y="165" class="annotation" fill="#dc2626">3.497 ✗</text>
+  <text x="570" y="247" class="annotation" fill="#9ca3af">3.196 (base)</text>
+
+  <!-- Legend -->
+  <rect x="350" y="45" width="200" height="75" fill="white" stroke="#e0e0e0"/>
+  <line x1="360" y1="62" x2="400" y2="62" class="line-jepa"/>
+  <circle cx="380" cy="62" r="4" fill="#16a34a"/>
+  <text x="410" y="66" class="legend">JEPA Fine-tune</text>
+
+  <line x1="360" y1="82" x2="400" y2="82" class="line-std"/>
+  <circle cx="380" cy="82" r="4" fill="#dc2626"/>
+  <text x="410" y="86" class="legend">Standard Fine-tune</text>
+
+  <line x1="360" y1="102" x2="400" y2="102" class="line-base"/>
+  <text x="410" y="106" class="legend">Base (pretrained)</text>
+
+  <!-- Highlight the catastrophic forgetting -->
+  <rect x="185" y="125" width="30" height="130" fill="#dc2626" fill-opacity="0.1" rx="5"/>
+  <text x="200" y="118" text-anchor="middle" class="annotation" fill="#dc2626">↑ worse</text>
+</svg>

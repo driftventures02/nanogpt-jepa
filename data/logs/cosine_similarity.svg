@@ -1,0 +1,80 @@
+<svg viewBox="0 0 600 300" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    .title { font: bold 16px sans-serif; }
+    .label { font: 12px sans-serif; }
+    .tick { font: 10px sans-serif; fill: #666; }
+    .grid { stroke: #e0e0e0; stroke-width: 1; }
+    .axis { stroke: #333; stroke-width: 1.5; }
+    .line-train { stroke: #2563eb; stroke-width: 2.5; fill: none; }
+    .line-val { stroke: #16a34a; stroke-width: 2.5; fill: none; }
+    .legend { font: 11px sans-serif; }
+    .annotation { font: 11px sans-serif; }
+  </style>
+
+  <!-- Title -->
+  <text x="300" y="25" text-anchor="middle" class="title">JEPA: Cosine Similarity Between Paraphrase Pairs</text>
+
+  <!-- Grid lines -->
+  <g class="grid">
+    <line x1="80" y1="230" x2="520" y2="230"/>
+    <line x1="80" y1="180" x2="520" y2="180"/>
+    <line x1="80" y1="130" x2="520" y2="130"/>
+    <line x1="80" y1="80" x2="520" y2="80"/>
+  </g>
+
+  <!-- Axes -->
+  <line x1="80" y1="50" x2="80" y2="250" class="axis"/>
+  <line x1="80" y1="250" x2="520" y2="250" class="axis"/>
+
+  <!-- Y-axis labels (0.75 to 1.0) -->
+  <text x="70" y="235" text-anchor="end" class="tick">0.75</text>
+  <text x="70" y="185" text-anchor="end" class="tick">0.85</text>
+  <text x="70" y="135" text-anchor="end" class="tick">0.90</text>
+  <text x="70" y="85" text-anchor="end" class="tick">0.95</text>
+
+  <!-- X-axis labels -->
+  <text x="80" y="270" text-anchor="middle" class="tick">Start</text>
+  <text x="190" y="270" text-anchor="middle" class="tick">Epoch 1</text>
+  <text x="300" y="270" text-anchor="middle" class="tick">Epoch 2</text>
+  <text x="410" y="270" text-anchor="middle" class="tick">Epoch 3</text>
+  <text x="520" y="270" text-anchor="middle" class="tick">Epoch 4</text>
+
+  <!-- Axis titles -->
+  <text x="300" y="290" text-anchor="middle" class="label">Training Progress</text>
+  <text x="25" y="150" text-anchor="middle" class="label" transform="rotate(-90, 25, 150)">Cosine Similarity</text>
+
+  <!-- Train similarity: 0.78 → 0.826 → 0.873 → 0.898 → 0.910 -->
+  <!-- y = 250 - (sim - 0.75) * 800 -->
+  <!-- 0.78 → 226, 0.826 → 189, 0.873 → 152, 0.898 → 132, 0.910 → 122 -->
+  <path class="line-train" d="M 80,226 L 190,189 L 300,152 L 410,132 L 520,122"/>
+  <circle cx="80" cy="226" r="4" fill="#2563eb"/>
+  <circle cx="190" cy="189" r="4" fill="#2563eb"/>
+  <circle cx="300" cy="152" r="4" fill="#2563eb"/>
+  <circle cx="410" cy="132" r="4" fill="#2563eb"/>
+  <circle cx="520" cy="122" r="4" fill="#2563eb"/>
+
+  <!-- Val similarity: 0.78 → 0.909 → 0.937 → 0.947 → 0.954 -->
+  <!-- 0.78 → 226, 0.909 → 123, 0.937 → 100, 0.947 → 92, 0.954 → 87 -->
+  <path class="line-val" d="M 80,226 L 190,123 L 300,100 L 410,92 L 520,87"/>
+  <circle cx="80" cy="226" r="4" fill="#16a34a"/>
+  <circle cx="190" cy="123" r="4" fill="#16a34a"/>
+  <circle cx="300" cy="100" r="4" fill="#16a34a"/>
+  <circle cx="410" cy="92" r="4" fill="#16a34a"/>
+  <circle cx="520" cy="87" r="4" fill="#16a34a"/>
+
+  <!-- Annotations -->
+  <text x="530" y="126" class="annotation" fill="#2563eb">0.91</text>
+  <text x="530" y="83" class="annotation" fill="#16a34a">0.95</text>
+
+  <!-- Legend -->
+  <line x1="350" y1="52" x2="390" y2="52" class="line-train"/>
+  <circle cx="370" cy="52" r="3" fill="#2563eb"/>
+  <text x="395" y="56" class="legend">Train</text>
+
+  <line x1="440" y1="52" x2="480" y2="52" class="line-val"/>
+  <circle cx="460" cy="52" r="3" fill="#16a34a"/>
+  <text x="485" y="56" class="legend">Val</text>
+
+  <!-- Success indicator -->
+  <text x="300" y="55" text-anchor="middle" class="annotation" fill="#16a34a">Paraphrases becoming more aligned! ✓</text>
+</svg>

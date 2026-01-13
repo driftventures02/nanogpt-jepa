@@ -1,0 +1,90 @@
+<svg viewBox="0 0 600 350" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    .title { font: bold 16px sans-serif; }
+    .label { font: 12px sans-serif; }
+    .tick { font: 10px sans-serif; fill: #666; }
+    .grid { stroke: #e0e0e0; stroke-width: 1; }
+    .axis { stroke: #333; stroke-width: 1.5; }
+    .line-train { stroke: #2563eb; stroke-width: 2; fill: none; }
+    .line-val { stroke: #dc2626; stroke-width: 2; fill: none; }
+    .legend { font: 11px sans-serif; }
+  </style>
+
+  <!-- Title -->
+  <text x="300" y="25" text-anchor="middle" class="title">Pretraining Loss Curve</text>
+
+  <!-- Grid lines -->
+  <g class="grid">
+    <line x1="60" y1="280" x2="560" y2="280"/>
+    <line x1="60" y1="230" x2="560" y2="230"/>
+    <line x1="60" y1="180" x2="560" y2="180"/>
+    <line x1="60" y1="130" x2="560" y2="130"/>
+    <line x1="60" y1="80" x2="560" y2="80"/>
+  </g>
+
+  <!-- Axes -->
+  <line x1="60" y1="50" x2="60" y2="300" class="axis"/>
+  <line x1="60" y1="300" x2="560" y2="300" class="axis"/>
+
+  <!-- Y-axis labels -->
+  <text x="50" y="285" text-anchor="end" class="tick">3</text>
+  <text x="50" y="235" text-anchor="end" class="tick">5</text>
+  <text x="50" y="185" text-anchor="end" class="tick">7</text>
+  <text x="50" y="135" text-anchor="end" class="tick">9</text>
+  <text x="50" y="85" text-anchor="end" class="tick">11</text>
+
+  <!-- X-axis labels -->
+  <text x="60" y="320" text-anchor="middle" class="tick">0</text>
+  <text x="185" y="320" text-anchor="middle" class="tick">700</text>
+  <text x="310" y="320" text-anchor="middle" class="tick">1400</text>
+  <text x="435" y="320" text-anchor="middle" class="tick">2100</text>
+  <text x="560" y="320" text-anchor="middle" class="tick">2800</text>
+
+  <!-- Axis titles -->
+  <text x="310" y="340" text-anchor="middle" class="label">Iteration</text>
+  <text x="20" y="175" text-anchor="middle" class="label" transform="rotate(-90, 20, 175)">Loss</text>
+
+  <!-- Training loss curve (smoothed key points) -->
+  <path class="line-train" d="
+    M 60,50
+    L 70,52 L 80,56 L 90,62 L 100,72 L 110,87 L 120,107
+    L 140,152 L 160,185 L 180,205 L 200,220
+    L 230,238 L 260,250 L 290,258 L 320,263
+    L 350,267 L 380,270 L 410,272 L 440,274
+    L 470,275 L 500,276 L 530,277 L 560,278
+  "/>
+
+  <!-- Validation loss points (at eval intervals) -->
+  <path class="line-val" d="
+    M 95,213 L 131,242 L 167,255 L 203,261
+    L 238,266 L 274,270 L 310,273 L 346,275
+    L 381,276 L 417,277 L 453,278 L 489,278
+    L 524,279 L 560,279
+  "/>
+
+  <!-- Eval markers -->
+  <circle cx="95" cy="213" r="3" fill="#dc2626"/>
+  <circle cx="131" cy="242" r="3" fill="#dc2626"/>
+  <circle cx="167" cy="255" r="3" fill="#dc2626"/>
+  <circle cx="203" cy="261" r="3" fill="#dc2626"/>
+  <circle cx="238" cy="266" r="3" fill="#dc2626"/>
+  <circle cx="274" cy="270" r="3" fill="#dc2626"/>
+  <circle cx="310" cy="273" r="3" fill="#dc2626"/>
+  <circle cx="346" cy="275" r="3" fill="#dc2626"/>
+  <circle cx="381" cy="276" r="3" fill="#dc2626"/>
+  <circle cx="417" cy="277" r="3" fill="#dc2626"/>
+  <circle cx="453" cy="278" r="3" fill="#dc2626"/>
+  <circle cx="489" cy="278" r="3" fill="#dc2626"/>
+  <circle cx="524" cy="279" r="3" fill="#dc2626"/>
+  <circle cx="560" cy="279" r="3" fill="#dc2626"/>
+
+  <!-- Legend -->
+  <line x1="380" y1="55" x2="410" y2="55" class="line-train"/>
+  <text x="415" y="59" class="legend">Train Loss</text>
+  <line x1="380" y1="75" x2="410" y2="75" class="line-val"/>
+  <circle cx="395" cy="75" r="3" fill="#dc2626"/>
+  <text x="415" y="79" class="legend">Val Loss</text>
+
+  <!-- Final values annotation -->
+  <text x="560" y="265" text-anchor="end" class="tick" fill="#dc2626">Val: 3.196</text>
+</svg>
