@@ -22,6 +22,10 @@ PROMPTS = [
     "Once upon a time",
     "There was a little girl named",
     "One day, a boy found a",
+    "Tell me a story",
+    "The end.",
+    "The big bad wolf",
+    "Tell me your favorite story"
 ]
 
 
