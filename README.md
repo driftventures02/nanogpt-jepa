@@ -207,7 +207,7 @@ But before you generalize:
 
 # 📖 Learning Material
 
-*Everything below this line is educational content explaining how GPTs, training, and JEPA work in depth.*
+*Everything below this line is educational content explaining how GPTs, training, and JEPA work in depth for anyone who is curious*
 
 ---
 
